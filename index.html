@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="id">
+  <!--source by kidd -->
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>habede-NANATT 💌</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:wght@400;700&family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- dekorasi background: hati & bintang mengambang -->
+    <div class="bg-decor" id="bgDecor" aria-hidden="true"></div>
+
+    <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+    <main class="stage">
+      <div class="retro-window" id="retroWindow">
+        <!-- title bar ala jendela retro -->
+        <div class="titlebar">
+          <div class="tb-dots">
+            <span class="dot dot-pink"></span>
+            <span class="dot dot-cream"></span>
+            <span class="dot dot-rose"></span>
+          </div>
+          <div class="tb-title">Message for nanaatt 💌</div>
+          <div class="tb-tag">v1.0</div>
+        </div>
+
+        <div class="window-body">
+          <!-- progress dots -->
+          <div class="progress-dots" id="progressDots" aria-hidden="true">
+            <span data-dot="1"></span><span data-dot="2"></span
+            ><span data-dot="3"></span><span data-dot="4"></span>
+            <span data-dot="5"></span><span data-dot="6"></span
+            ><span data-dot="7"></span><span data-dot="8"></span>
+          </div>
+
+          <!-- ============ SLIDE 1 — PESAN PEMBUKA RAHASIA ============ -->
+          <section class="slide active" data-slide="1">
+            <p class="eyebrow">// pesan rahasia masuk...</p>
+            <p class="type-text" id="type1"></p>
+
+            <div class="btn-row" id="s1-buttons">
+              <button class="btn btn-primary" id="btnPenasaran">
+                🙈 penasaran...
+              </button>
+              <button class="btn btn-ghost" id="btnNgak">😤 ngakk ah</button>
+            </div>
+
+            <div class="ngak-reaction hidden" id="ngakReaction">
+              <img
+                src="assets/10.gif"
+                alt="reaksi jahat ihh"
+                class="sticker-img"
+              />
+              <p class="reaction-caption">
+                yaudah siii, tetep dibuka juga kannn 🙄💕
+              </p>
+            </div>
+          </section>
+
+          <!-- ============ SLIDE 2 — VERIFIKASI PASSWORD ============ -->
+          <section class="slide" data-slide="2">
+            <p class="eyebrow">// verifikasi identitas</p>
+            <h2 class="retro-heading">masukin kode rahasia dulu ya~</h2>
+            <p class="sub-note">kodenya apa yaaa kira-kira🤔🤔</p>
+            <p class="sub-note">kalo pengenn tau tanya adminnya yaaww, ehehe</p>
+
+            <div class="otp-row" id="otpRow">
+              <input
+                type="tel"
+                maxlength="1"
+                class="otp-box"
+                data-idx="0"
+                aria-label="Digit OTP 1"
+              />
+              <input
+                type="tel"
+                maxlength="1"
+                class="otp-box"
+                data-idx="1"
+                aria-label="Digit OTP 2"
+              />
+              <input
+                type="tel"
+                maxlength="1"
+                class="otp-box"
+                data-idx="2"
+                aria-label="Digit OTP 3"
+              />
+              <input
+                type="tel"
+                maxlength="1"
+                class="otp-box"
+                data-idx="3"
+                aria-label="Digit OTP 4"
+              />
+              <input
+                type="tel"
+                maxlength="1"
+                class="otp-box"
+                data-idx="4"
+                aria-label="Digit OTP 5"
+              />
+              <input
+                type="tel"
+                maxlength="1"
+                class="otp-box"
+                data-idx="5"
+                aria-label="Digit OTP 6"
+              />
+            </div>
+
+            <p class="error-msg hidden" id="pwError">
+              yah salah tuh bubb, coba lagi dong😋😋
+            </p>
+
+            <button class="btn btn-primary" id="btnUnlock">🔓 buka</button>
+          </section>
+
+          <!-- ============ LOADING OVERLAY (antara slide 2 -> 3) ============ -->
+          <section class="slide loading-slide" data-slide="loading">
+            <img src="assets/5.gif" alt="loading" class="loading-img" />
+            <p class="loading-text">sabar yaa☺️, lagi disiapin...</p>
+          </section>
+
+          <!-- ============ SLIDE 3 — HAPPY BIRTHDAY ============ -->
+          <section class="slide" data-slide="3">
+            <p class="eyebrow">// akhirnya kebuka!</p>
+            <h1 class="hbd-title">
+              HAPPY 22nd BIRTHDAY<br />Natarina Adira Chandranaofita!! 🎉
+            </h1>
+
+            <div class="hbd-gifs">
+              <img
+                src="assets/4.gif"
+                alt="stiker lucu ulang tahun"
+                class="sticker-img sticker-sm"
+              />
+              <img
+                src="assets/11.gif"
+                alt="stiker rayakan ulang tahun"
+                class="sticker-img sticker-sm"
+              />
+            </div>
+
+            <p class="retro-heading">✨semoga hari ini seindah senyum kamu✨</p>
+            <p class="sub-note">
+              anjayy boyoo cikk😭😭😭, ehmm becandaa yoo ikiii
+            </p>
+            <p class="sub-note"></p>
+
+            <button class="btn btn-primary" id="btnToSlide4">lanjut →</button>
+          </section>
+
+          <!-- ============ SLIDE 4 — FEED SOSMED WONG JOSJIS ============ -->
+          <section class="slide" data-slide="4">
+            <p class="eyebrow">//</p>
+
+            <h2 class="retro-heading feed-title">
+              wayahe wong josjis tampil 🔥
+            </h2>
+            <p class="sub-note feed-subtitle">wujud aslii cece jember ✨</p>
+
+            <div class="feed-card">
+              <!-- Header Profile Feed -->
+              <div class="feed-header">
+                <div class="feed-avatar-wrap">
+                  <img
+                    src="assets/nanatt.jpeg"
+                    alt="Cece Jember Avatar"
+                    class="feed-avatar"
+                  />
+                  <span class="online-badge"></span>
+                </div>
+                <div class="feed-user-info">
+                  <div class="feed-username">
+                    natarinnaadira <span class="verified-badge">✓</span>
+                  </div>
+                  <div class="feed-location">@n.adiracn</div>
+                </div>
+                <div class="feed-badge-tag">+ ikuti</div>
+              </div>
+
+              <!-- Feed Photo Grid (4 Foto nat1 - nat4) -->
+              <div class="feed-grid">
+                <div class="feed-item">
+                  <div class="feed-img-wrapper">
+                    <img src="assets/nat1.jpg" alt="nat1" class="feed-img" />
+                    <span class="feed-sticker">✨ </span>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div class="feed-img-wrapper">
+                    <img src="assets/nat2.jpg" alt="nat2" class="feed-img" />
+                    <span class="feed-sticker">🌸 </span>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div class="feed-img-wrapper">
+                    <img src="assets/nat3.jpg" alt="nat3" class="feed-img" />
+                    <span class="feed-sticker">😎 </span>
+                  </div>
+                </div>
+                <div class="feed-item">
+                  <div class="feed-img-wrapper">
+                    <img src="assets/nat4.jpg" alt="nat4" class="feed-img" />
+                    <span class="feed-sticker">💖 </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Caption Postingan (selalu tampil di bawah foto) -->
+              <div class="feed-caption">
+                <p>
+                  <strong>@pesonaindonesia @pesonajember</strong>
+                  <strong>#fyp #foryoupage</strong> MBG enakss
+                </p>
+              </div>
+
+              <!-- Feed Action Buttons (Interactive Like, Comment, Share, Repost) -->
+              <div class="feed-actions">
+                <button
+                  class="feed-action-btn"
+                  id="feedLikeBtn"
+                  type="button"
+                  title="Suka postingan ini"
+                >
+                  <span class="heart-icon" id="feedHeartIcon">❤️</span>
+                  <span id="feedLikeCount">22,222</span>
+                </button>
+                <button
+                  class="feed-action-btn"
+                  id="feedCommentBtn"
+                  type="button"
+                  title="Komentar"
+                >
+                  💬 <span id="feedCommentCount">222</span>
+                </button>
+                <button
+                  class="feed-action-btn"
+                  id="feedRepostBtn"
+                  type="button"
+                  title="Repost"
+                >
+                  🔄 <span id="feedRepostCount">1,024</span>
+                </button>
+                <button
+                  class="feed-action-btn"
+                  id="feedShareBtn"
+                  type="button"
+                  title="Bagikan"
+                >
+                  ✈️ Share
+                </button>
+              </div>
+
+              <!-- Feed Comments (disembunyikan, muncul saat tombol komentar diklik) -->
+              <div class="feed-comments hidden" id="feedComments">
+                <div class="comment-item">
+                  <p><strong>@n.adiracn</strong> aww makasii bgt gais 🥰💖</p>
+                  <button
+                    class="btn-reply"
+                    type="button"
+                    data-reply-to="@n.adiracn"
+                  >
+                    balas
+                  </button>
+                </div>
+                <div class="comment-item">
+                  <p><strong>@budispeed</strong> cecee ta ikii</p>
+                  <button
+                    class="btn-reply"
+                    type="button"
+                    data-reply-to="@budispeed"
+                  >
+                    balas
+                  </button>
+                </div>
+                <div class="comment-item">
+                  <p>
+                    <strong>@paparmekaar</strong> happy birthday bubbb 🎂🎉🎉
+                  </p>
+                  <button
+                    class="btn-reply"
+                    type="button"
+                    data-reply-to="@paparmekaar"
+                  >
+                    balas
+                  </button>
+                </div>
+                <div class="comment-item">
+                  <p><strong>@kidtsdip</strong> cantikk amayy ce🥰💖</p>
+                  <button
+                    class="btn-reply"
+                    type="button"
+                    data-reply-to="@kidtsdip"
+                  >
+                    balas
+                  </button>
+                </div>
+              </div>
+
+              <!-- Area untuk menulis komentar baru -->
+              <div class="comment-input-area hidden" id="commentInputArea">
+                <textarea
+                  id="commentInput"
+                  rows="2"
+                  maxlength="200"
+                  placeholder="Tulis komentar...💬"
+                  aria-label="Tulis komentar"
+                ></textarea>
+                <div class="comment-input-actions">
+                  <span class="comment-count" id="commentCharCount"
+                    >0 / 200</span
+                  >
+                  <button
+                    class="btn btn-primary btn-comment-send"
+                    id="commentSendBtn"
+                    type="button"
+                  >
+                    kirim 💌
+                  </button>
+                </div>
+              </div>
+
+              <!-- Notifikasi repost / komentar -->
+              <p class="feed-toast hidden" id="feedToast"></p>
+            </div>
+
+            <button class="btn btn-primary" id="btnToSlide5">
+              lanjut wish ✨ →
+            </button>
+          </section>
+
+          <!-- ============ SLIDE 5 — MAKE A WISH ============ -->
+          <section class="slide" data-slide="5">
+            <p class="eyebrow">// waktunya wish...</p>
+
+            <h2 class="retro-heading wish-heading">
+              close your eyes<br />and make a wish ✨
+            </h2>
+            <p class="sub-note">~tutupp matamuu dan sebutin permohonannmu~</p>
+
+            <!-- KUE ULANG TAHUN INTERAKTIF PERINGATAN KE-22 -->
+            <div
+              class="cake-container"
+              id="cakeContainer"
+              title="Klik/Tap untuk tiup lilin"
+            >
+              <div class="cake">
+                <div class="plate"></div>
+                <div class="layer layer-bottom"></div>
+                <div class="layer layer-middle"></div>
+                <div class="layer layer-top">
+                  <div class="icing"></div>
+                </div>
+                <!-- Lilin Angka 22 -->
+                <div class="candles-wrap" id="candlesWrap">
+                  <div class="candle" data-candle="1">
+                    <div class="flame-wrap">
+                      <div class="flame"></div>
+                      <div class="smoke"></div>
+                    </div>
+                    <span class="candle-num">2</span>
+                  </div>
+                  <div class="candle" data-candle="2">
+                    <div class="flame-wrap">
+                      <div class="flame"></div>
+                      <div class="smoke"></div>
+                    </div>
+                    <span class="candle-num">2</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="blow-hint" id="blowHint">
+              👇 Klik / Tap lilinnya untuk tiup! 🌬️✨
+            </p>
+            <p class="wish-success-msg hidden" id="wishSuccessMsg">
+              🎉 Permohonanmu sudah terkirim ke langit! 💫💖
+            </p>
+
+            <button class="btn btn-primary" id="btnToSlide6">lanjutt! →</button>
+          </section>
+
+          <!-- ============ SLIDE 6 — SURAT HALAMAN 1 ============ -->
+          <section class="slide" data-slide="6" style="position: relative">
+            <img
+              src="assets/nanatt.jpeg"
+              alt="stiker pojok"
+              class="stiker-pojok-slide"
+            />
+            <p class="eyebrow">// surat buat kamu, hal. 1</p>
+            <div class="journal-card">
+              <p class="journal-text" id="type5"></p>
+            </div>
+            <button class="btn btn-primary" id="btnToSlide7">
+              buka halaman selanjutnya →
+            </button>
+          </section>
+
+          <!-- ============ SLIDE 7 — SURAT HALAMAN 2 (PENUTUP) ============ -->
+          <section class="slide" data-slide="7">
+            <p class="eyebrow">// surat buat kamu, hal. 2</p>
+            <div class="journal-card">
+              <p class="journal-text" id="type6"></p>
+              <p class="journal-signature">— from kidtsdip 💌</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-ghost" id="btnBackToSlide6">
+                ← Kembali
+              </button>
+              <button class="btn btn-primary" id="btnToReply">NEXT🚀</button>
+            </div>
+          </section>
+
+          <!-- ============ SLIDE 8 — KOLOM BALASAN ULANG TAHUN ============ -->
+          <section class="slide" data-slide="8">
+            <p class="eyebrow">// kirim pesan balasan ulang tahun</p>
+            <h2 class="retro-heading reply-heading">Tulis balasan manismu</h2>
+            <div class="reply-card">
+              <p class="reply-instruction">
+                Isi pesanmu di bawah ini, lalu klik Kirim.
+              </p>
+              <textarea
+                id="replyMessage"
+                placeholder="Tulis pesannya di sini..."
+                maxlength="500"
+                aria-label="Tulis pesan balasan ulang tahun"
+              ></textarea>
+              <div class="char-count" id="charCount" aria-live="polite">
+                0 / 500
+              </div>
+              <div class="reply-actions">
+                <button class="btn btn-primary" id="btnSendReply">Kirim</button>
+                <button class="btn btn-ghost" id="btnBackFromReply">
+                  Kembali
+                </button>
+              </div>
+              <p class="reply-note">Pesan akan otomatis terbuka di WhatsApp.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <p class="footer-note">made with 💗 for nataa — habede-NANATT</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
