@@ -100,7 +100,7 @@ btnNgak.addEventListener("click", () => {
 });
 
 /* ---------- 4. SLIDE 2 — verifikasi password (OTP 6 digit) ---------- */
-const CORRECT_CODE = "220226";
+const CORRECT_CODE = "000000";
 const otpBoxes = Array.from(document.querySelectorAll(".otp-box"));
 const otpRow = document.getElementById("otpRow");
 const pwError = document.getElementById("pwError");
